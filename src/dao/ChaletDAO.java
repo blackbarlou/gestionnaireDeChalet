@@ -5,11 +5,17 @@ import model.*;
 import java.sql.*;
 import java.util.*;
 
+/**
+ * Classe qui va nous permettre de faire le lien entre notre application et notre base de donnee oracle
+ * c'est dans cette classe que seront ecrites toutes les requetes qui indexent notre DataBase
+ */
 public class ChaletDAO {
     /**
-     * Methode qui execute une requete sql et retourne la liste des chalets
-     * @return une liste de tous les chalets
+     * Récupère la liste de tous les chalets depuis la base de données.
+     *
+     * @return une liste d’objets {@code Chalet} représentant tous les chalets récupérés depuis la base de données
      */
+
     public List<Chalet> getTousLesChalets(){
         List<Chalet> listeChalets = new ArrayList<>();
         String requete = "SELECT * FROM Chalet";

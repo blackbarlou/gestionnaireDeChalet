@@ -3,6 +3,11 @@ package dao;
 import model.Client;
 import java.sql.*;
 import java.util.*;
+
+/**
+ * Classe qui va nous permettre de faire le lien entre notre application et notre base de donnee oracle
+ * c'est dans cette classe que seront ecrites toutes les requetes qui indexent notre DataBase
+ */
 public class ClientDAO {
 
     /**
