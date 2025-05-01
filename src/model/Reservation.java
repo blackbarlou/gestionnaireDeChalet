@@ -8,7 +8,7 @@ public class Reservation {
     private int idChalet;
     private LocalDate dateDebut;
     private LocalDate dateFin;
-    private boolean statut;
+    private Status statu;
 
     public Reservation( int idClient, int idChalet, LocalDate dateDebut, LocalDate dateFin ) {
         if ( dateFin.isBefore(dateDebut) || dateFin.isAfter(dateDebut) ) {
@@ -19,6 +19,7 @@ public class Reservation {
         this.dateDebut = dateDebut;
         this.dateFin = dateFin;
         id++;
+        statu = Status.CONFIRME;
     }
 
     public int getIdClient() { return idClient; }
