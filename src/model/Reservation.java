@@ -1,8 +1,10 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 public class Reservation {
+    public static Map<ReservationKey, Reservation> reservationsMap = new java.util.HashMap<>();
     private static int id=0;
     private int idClient;
     private int idChalet;
@@ -11,11 +13,15 @@ public class Reservation {
     private LocalDate dateFin;
     private Status statu;
 
-
     public Reservation( int idClient, int idChalet, int nbPersonnes, LocalDate dateDebut, LocalDate dateFin ) {
         if ( dateFin.isBefore(dateDebut) || dateFin.isAfter(dateDebut) ) {
             throw new IllegalArgumentException( "La date fin doit etre posterieur a la date debut" );
         }
+        ReservationKey key = new ReservationKey( idClient, idChalet );
+        if ( reservationsMap.containsKey( key ) ) {
+            throw new IllegalArgumentException( "Une reservation existe deja pour ce client et ce chalet" );
+        }
+
         this.idClient = idClient;
         this.idChalet = idChalet;
         this.dateDebut = dateDebut;
@@ -32,6 +38,8 @@ public class Reservation {
 
     public void setIdClient( int idClient ) { this.idClient = idClient; }
     public void setIdChalet( int idChalet) { this.idChalet = idChalet; }
+    public void setStatu( Status statu ) { this.statu = statu; }
+    public Status getStatu() { return this.statu; }
 
     /**
      * methode pour modifier la date de debut d'une reservation
