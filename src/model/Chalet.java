@@ -3,21 +3,18 @@ package model;
 import java.util.Scanner;
 
 public class Chalet {
-    private int id;
+    private static int id=0;
     private String nom;
     private String description;
     private String adresse;
 
-    public Chalet(int id, String nom, String adresse) {
-        this.id = id;
+    public Chalet(String nom, String adresse) {
+        id++;
         this.nom = nom;
         this.adresse = adresse;
     }
 
     //getters and setters
-    public int getId() {
-        return id;
-    }
     public String getNom() {
         return nom;
     }
@@ -32,10 +29,6 @@ public class Chalet {
 
     public String getAdresse() {
         return adresse;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     @Override

@@ -1,0 +1,62 @@
+package model;
+
+import java.time.LocalDate;
+
+public class Reservation {
+    private static int id=0;
+    private int idClient;
+    private int idChalet;
+    private LocalDate dateDebut;
+    private LocalDate dateFin;
+    private boolean statut;
+
+    public Reservation( int idClient, int idChalet, LocalDate dateDebut, LocalDate dateFin ) {
+        if ( dateFin.isBefore(dateDebut) || dateFin.isAfter(dateDebut) ) {
+            throw new IllegalArgumentException( "La date fin doit etre posterieur a la date debut" );
+        }
+        this.idClient = idClient;
+        this.idChalet = idChalet;
+        this.dateDebut = dateDebut;
+        this.dateFin = dateFin;
+        id++;
+    }
+
+    public int getIdClient() { return idClient; }
+    public int getIdChalet() { return idChalet; }
+    public LocalDate getDateDebut() { return dateDebut; }
+    public LocalDate getDateFin() { return dateFin; }
+    public int getId(){ return this.id; }
+
+    public void setIdClient( int idClient ) { this.idClient = idClient; }
+    public void setIdChalet( int idChalet) { this.idChalet = idChalet; }
+
+    /**
+     * methode pour modifier la date de debut d'une reservation
+     * format localDate.of(AAAA, MM, JJ)
+     * @param dateDebut : represente la date debut
+     */
+    public void setDateDebut( LocalDate dateDebut) {
+            if (this.dateFin != null && (dateDebut.isAfter(dateFin) || dateDebut.isEqual(dateFin))) {
+                throw new IllegalArgumentException("La date de début doit être antérieure à la date de fin.");
+            }
+        this.dateDebut = dateDebut; }
+
+    public void setDateFin( LocalDate dateFin ) {
+        if ( this.dateDebut == null ){
+            throw new IllegalArgumentException("Veillez d'abord entrer la date de debut");
+        }
+        if ( dateFin.isBefore(dateDebut) || dateFin.isEqual(dateFin) ) {
+            throw new IllegalArgumentException(" La date fin doit etre posterieur a la date debut ");
+        }
+        this.dateFin = dateFin; }
+
+    @Override
+    public String toString() {
+        return "Reservation{" +
+                "idClient=" + idClient +
+                ", idChalet=" + idChalet +
+                ", dateDebut=" + dateDebut +
+                ", dateFin=" + dateFin +
+                '}';
+    }
+}

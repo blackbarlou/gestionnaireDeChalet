@@ -1,23 +1,20 @@
 package model;
 
 public class Client {
-    private int id;
+    private static int id=0;
     private String nom;
     private String prenom;
     private int telephone;
     private String adresse;
 
-    public Client(int id, String nom, String prenom, int telephone, String adresse) {
-        this.id = id;
+    public Client(String nom, String prenom, int telephone, String adresse) {
+        id++;
         this.nom = nom;
         this.prenom = prenom;
         this.telephone = telephone;
         this.adresse = adresse;
     }
     //getter and setter
-    public int getId() {
-        return id;
-    }
 
     public String getNom() {
         return nom;
@@ -33,10 +30,6 @@ public class Client {
 
     public String getAdresse() {
         return adresse;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public void setNom(String nom) {
