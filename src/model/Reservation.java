@@ -6,11 +6,12 @@ public class Reservation {
     private static int id=0;
     private int idClient;
     private int idChalet;
+    private int nbPersonnes;
     private LocalDate dateDebut;
     private LocalDate dateFin;
     private Status statu;
 
-    public Reservation( int idClient, int idChalet, LocalDate dateDebut, LocalDate dateFin ) {
+    public Reservation( int idClient, int idChalet, int nbPersonnes, LocalDate dateDebut, LocalDate dateFin ) {
         if ( dateFin.isBefore(dateDebut) || dateFin.isAfter(dateDebut) ) {
             throw new IllegalArgumentException( "La date fin doit etre posterieur a la date debut" );
         }
