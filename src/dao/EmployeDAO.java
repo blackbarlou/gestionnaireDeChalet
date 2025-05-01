@@ -24,17 +24,17 @@ public class EmployeDAO {
               Statement stmt = connect.createStatement();
               ResultSet rs = stmt.executeQuery(requete)) {
             while (rs.next()) {
-                Client c = new Client(
+                Employe c = new Employe(
                         rs.getString("Nom"),
                         rs.getString("Prenom"),
                         rs.getInt("Numero de telephone"),
                         rs.getString("Adresse")
                 );
-                listeClients.add(c);
+                listeEmploye.add(c);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        return listeClients;
+        return listeEmploye;
     }
 }
