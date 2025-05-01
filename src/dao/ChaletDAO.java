@@ -6,6 +6,10 @@ import java.sql.*;
 import java.util.*;
 
 public class ChaletDAO {
+    /**
+     * Methode qui execute une requete sql et retourne la liste des chalets
+     * @return une liste de tous les chalets
+     */
     public List<Chalet> getTousLesChalets(){
         List<Chalet> listeChalets = new ArrayList<>();
         String requete = "SELECT * FROM Chalet";
@@ -26,7 +30,6 @@ public class ChaletDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return listeChalets;
     }
 }
